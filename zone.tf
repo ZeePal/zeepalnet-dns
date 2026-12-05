@@ -1,8 +1,12 @@
-resource google_dns_managed_zone zone {
+resource "google_dns_managed_zone" "zone" {
   name     = replace(var.domain, ".", "")
   dns_name = "${var.domain}."
 
   dnssec_config {
     state = "on"
+  }
+
+  lifecycle {
+    prevent_destroy = true
   }
 }
