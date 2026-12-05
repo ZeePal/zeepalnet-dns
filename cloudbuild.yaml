@@ -10,6 +10,6 @@ steps:
 
   - name: hashicorp/terraform:$_TERRAFORM_VERSION
     args:
-      - plan # TODO
-      #      - -auto-approve  # TODO oops
+      - apply
+      - -auto-approve
       - -parallelism=1000
